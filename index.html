@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Недвижимость - SurvivalStory342</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'Minecraft';
+    src: url('Minecraft.ttf') format('truetype');
+    font-display: swap;
+  }
+
+  /* Сброс стилей для идеальной адаптивности */
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #1e1e1e;
+    background-image: linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111), 
+                      linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    font-family: 'Minecraft', 'Press Start 2P', 'Courier New', monospace;
+    color: #fff;
+    min-height: 100vh;
+    min-height: 100dvh; /* Для мобильных браузеров */
+    overflow-x: hidden; /* Запрет горизонтальной прокрутки */
+  }
+
+  /* --- ЛЕТАЮЩИЕ ЧАСТИЦЫ --- */
+  .particle {
+    position: fixed;
+    width: 4px; height: 4px;
+    background-color: #55ff55;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #55ff55, 0 0 20px #55ff55;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* --- ЭКРАН ЗАГРУЗКИ --- */
+  #loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #111;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  #loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .spinner {
+    width: 40px; height: 40px;
+    background: #55ff55;
+    border: 3px solid #003f00;
+    margin-bottom: 30px;
+    animation: spinAndPulse 1.5s infinite ease-in-out alternate;
+    box-shadow: inset 5px 5px 0 rgba(255,255,255,0.3), inset -5px -5px 0 rgba(0,0,0,0.3);
+  }
+
+  @keyframes spinAndPulse {
+    0% { transform: rotate(0deg) scale(1); background: #55ff55; }
+    100% { transform: rotate(360deg) scale(1.2); background: #00ffff; }
+  }
+
+  .loader-text {
+    font-size: clamp(12px, 4vw, 18px); /* Адаптивный шрифт */
+    color: #55ff55;
+    margin-bottom: 25px;
+    text-align: center;
+    text-shadow: 2px 2px 0 #003f00, 4px 4px 0 #000;
+    animation: pulseText 1s infinite alternate;
+  }
+
+  @keyframes pulseText {
+    0% { opacity: 0.7; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1.02); }
+  }
+
+  .loader-bar-bg {
+    width: 100%; max-width: 350px;
+    height: 24px;
+    background: #222;
+    border: 3px solid #555;
+    box-shadow: inset 3px 3px 0 #000;
+    padding: 3px;
+  }
+
+  .loader-bar-fill {
+    width: 0%; height: 100%;
+    background: #55ff55;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.3), inset 0 -3px 0 rgba(0,0,0,0.3);
+    transition: width 0.1s linear;
+  }
+
+  /* --- ШАПКА САЙТА --- */
+  header {
+    text-align: center;
+    padding: clamp(20px, 5vw, 40px) 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 4px solid #555;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+    margin-bottom: clamp(20px, 5vw, 40px);
+  }
+
+  header h1 {
+    font-size: clamp(16px, 5vw, 28px); /* Шрифт от 16px до 28px */
+    margin: 0 0 15px 0;
+    color: #55ff55;
+    line-height: 1.4;
+    text-shadow: 3px 3px 0 #003f00, 5px 5px 0 #000;
+    animation: textGlitch 4s infinite alternate;
+  }
+
+  @keyframes textGlitch {
+    0%, 95% { transform: skew(0deg, 0deg); }
+    96% { transform: skew(2deg, 1deg); text-shadow: -2px 0 red, 2px 0 blue; }
+    98% { transform: skew(-2deg, -1deg); text-shadow: 2px 0 red, -2px 0 blue; }
+    100% { transform: skew(0deg, 0deg); }
+  }
+
+  header p {
+    font-size: clamp(10px, 3vw, 14px);
+    color: #ffff55;
+    margin: 0;
+    text-shadow: 2px 2px 0 #000;
+  }
+
+  .ip-address {
+    display: inline-block;
+    margin-top: 15px;
+    background: #111;
+    padding: 8px 15px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    color: #00ffff;
+    font-size: clamp(10px, 3vw, 14px);
+    box-shadow: inset 2px 2px 0 #000;
+    animation: floatBox 3s ease-in-out infinite;
+    word-break: break-all;
+  }
+
+  @keyframes floatBox {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); border-color: #00ffff; box-shadow: 0 0 15px rgba(0,255,255,0.3); }
+  }
+
+  /* --- СЕТКА КАРТОЧЕК --- */
+  .shop-container {
+    display: grid;
+    /* Автоматически подстраивается: на телефоне 1 колонка, на ПК несколько */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: clamp(15px, 4vw, 30px);
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 clamp(15px, 4vw, 20px) 60px;
+  }
+
+  /* --- КАРТОЧКА ТОВАРА --- */
+  .card {
+    background: #3c3c3c;
+    border: 4px solid #555;
+    box-shadow: inset 4px 4px 0 #5a5a5a, inset -4px -4px 0 #2a2a2a, 0 10px 20px rgba(0,0,0,0.6);
+    padding: clamp(15px, 4vw, 25px);
+    border-radius: 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    
+    /* Начальное состояние для анимации */
+    opacity: 0; 
+    transform: translateY(40px);
+    transition: opacity 0.5s ease, transform 0.4s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card.show:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: inset 4px 4px 0 #5a5a5a, inset -4px -4px 0 #2a2a2a, 0 15px 30px rgba(0,0,0,0.8), 0 0 20px rgba(85, 255, 85, 0.4);
+    border-color: #55ff55;
+  }
+
+  .img-container {
+    overflow: hidden;
+    border: 3px solid #111;
+    margin-bottom: 15px;
+    background: #222;
+    /* Картинка фиксированной пропорции, чтобы не прыгала */
+    aspect-ratio: 16 / 10; 
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    image-rendering: pixelated;
+    transition: transform 0.5s ease;
+  }
+
+  .card.show:hover img {
+    transform: scale(1.1);
+  }
+
+  .card h2 {
+    font-size: clamp(14px, 4vw, 18px);
+    color: #ffff55;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+    text-shadow: 2px 2px 0 #3f3f00;
+  }
+
+  .card .desc {
+    font-size: clamp(10px, 2.5vw, 12px);
+    color: #aaa;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+
+  .card .price {
+    font-size: clamp(18px, 5vw, 22px);
+    color: #55ff55;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #003f00;
+  }
+
+  /* КНОПКА КУПИТЬ */
+  .buy-btn {
+    display: block;
+    position: relative;
+    background: #00aa00;
+    color: #fff;
+    text-decoration: none;
+    padding: clamp(12px, 3vw, 15px) 10px;
+    font-size: clamp(12px, 3vw, 14px);
+    font-family: inherit;
+    border: 2px solid #005500;
+    box-shadow: inset 2px 2px 0 #55ff55, inset -2px -2px 0 #005500;
+    text-shadow: 2px 2px 0 #000;
+    cursor: pointer;
+    transition: all 0.1s;
+    width: 100%;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent; /* Убирает синий квадрат при тапе на телефоне */
+  }
+
+  .buy-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 20%; height: 200%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+    transition: left 0.4s ease;
+  }
+
+  .buy-btn:hover { background: #00cc00; }
+  .buy-btn:hover::after { left: 150%; }
+  .buy-btn:active {
+    box-shadow: inset -2px -2px 0 #55ff55, inset 2px 2px 0 #005500;
+    transform: translateY(2px);
+  }
+
+  /* --- МОДАЛЬНОЕ ОКНО --- */
+  #instruction-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px; /* Отступы, чтобы окно не прилипало к краям */
+    backdrop-filter: blur(5px);
+  }
+
+  #instruction-modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-content {
+    background: #3c3c3c;
+    border: 4px solid #555;
+    box-shadow: inset 4px 4px 0 #5a5a5a, inset -4px -4px 0 #2a2a2a, 0 0 40px rgba(0,0,0,0.9);
+    padding: clamp(20px, 5vw, 30px) clamp(15px, 4vw, 20px);
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    
+    /* Защита от вылезания на маленьких экранах */
+    max-height: 90vh; 
+    overflow-y: auto;
+    
+    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 1; }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  #close-modal {
+    position: absolute;
+    top: 10px; right: 15px;
+    color: #ff5555;
+    font-size: 24px;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #000;
+    transition: transform 0.2s;
+  }
+  #close-modal:hover { color: #ff0000; transform: rotate(90deg); }
+
+  .modal-title {
+    color: #fff;
+    font-size: clamp(14px, 4vw, 18px);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #000;
+  }
+
+  .modal-text {
+    font-size: clamp(10px, 3vw, 12px);
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .highlight-item {
+    color: #ffff55;
+    font-size: clamp(12px, 3.5vw, 14px);
+    display: block;
+    margin: 10px 0;
+    text-shadow: 2px 2px 0 #3f3f00;
+    animation: pulseText 1s infinite alternate;
+  }
+
+  .highlight-group {
+    color: #55ff55;
+    text-shadow: 2px 2px 0 #003f00;
+  }
+
+  .ok-btn {
+    background: #555;
+    color: #fff;
+    border: 2px solid #333;
+    padding: 12px 25px;
+    font-family: inherit;
+    font-size: clamp(12px, 3vw, 14px);
+    cursor: pointer;
+    box-shadow: inset 2px 2px 0 #777, inset -2px -2px 0 #333;
+    transition: all 0.1s;
+  }
+  .ok-btn:hover { background: #777; }
+  .ok-btn:active {
+    box-shadow: inset -2px -2px 0 #777, inset 2px 2px 0 #333;
+    transform: translateY(2px);
+  }
+</style>
+</head>
+<body>
+
+  <!-- ЛЕТАЮЩИЕ ЧАСТИЦЫ -->
+  <div id="particles-container"></div>
+
+  <!-- ЭКРАН ЗАГРУЗКИ -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-text">ЗАГРУЖАЕМ САЙТ...</div>
+    <div class="loader-bar-bg">
+      <div class="loader-bar-fill" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ САЙТ -->
+  <header>
+    <h1>НЕДВИЖИМОСТЬ НА СЕРВЕРЕ</h1>
+    <p>Выбери свой идеальный уголок для выживания</p>
+    <div class="ip-address">SurvivalStory342.aternos.me:48438</div>
+  </header>
+
+  <div class="shop-container">
+
+    <div class="card">
+      <div class="img-container">
+        <img src="house1.jpg" alt="Дом для выживания">
+      </div>
+      <h2>Дом для выживания</h2>
+      <div class="desc">
+        Отличный стартовый дом. Внутри есть всё необходимое для комфортной игры, красивый фасад и безопасная территория.
+      </div>
+      <div class="price">5 000 РУБ.</div>
+      <button class="buy-btn" data-item="Дом для выживания">КУПИТЬ</button>
+    </div>
+
+    <div class="card">
+      <div class="img-container">
+        <img src="house2.jpg" alt="Дом-вилла">
+      </div>
+      <h2>Дом-вилла</h2>
+      <div class="desc">
+        Роскошная вилла для настоящих богачей. Большая территория, шикарный вид и премиальные материалы.
+      </div>
+      <div class="price">10 000 РУБ.</div>
+      <button class="buy-btn" data-item="Дом-вилла">КУПИТЬ</button>
+    </div>
+
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div id="instruction-modal">
+    <div class="modal-content">
+      <span id="close-modal">&times;</span>
+      <div class="modal-title">ИНСТРУКЦИЯ</div>
+      <div class="modal-text">
+        Вы хотите купить:
+        <span class="highlight-item" id="selected-item">Название</span>
+        <br>
+        Чтобы приобрести недвижимость, напишите в MAX в группу <br>
+        <span class="highlight-group">«Играем в майн»</span> <br>
+        то, что вы хотите купить.
+      </div>
+      <button class="ok-btn" id="ok-btn">ПОНЯТНО</button>
+    </div>
+  </div>
+
+<script>
+  // --- ЧАСТИЦЫ ---
+  const particlesContainer = document.getElementById('particles-container');
+  // На телефонах частиц делаем меньше, чтобы не тормозило
+  const particleCount = window.innerWidth < 768 ? 15 : 30; 
+
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.animationDuration = (Math.random() * 5 + 5) + 's'; 
+    particle.style.animationDelay = (Math.random() * 5) + 's';
+    const size = Math.random() * 4 + 2;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particlesContainer.appendChild(particle);
+  }
+
+  // --- ЗАГРУЗКА ---
+  let progress = 0;
+  const progressBar = document.getElementById('progress-bar');
+  const loader = document.getElementById('loader');
+  const cards = document.querySelectorAll('.card');
+  
+  const loadInterval = setInterval(() => {
+    progress += Math.random() * 15 + 5; 
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(loadInterval);
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        cards.forEach((card, index) => {
+          setTimeout(() => { card.classList.add('show'); }, index * 200);
+        });
+      }, 500);
+    }
+    progressBar.style.width = progress + '%';
+  }, 100);
+
+  // --- МАГАЗИН ---
+  const buyButtons = document.querySelectorAll('.buy-btn');
+  const modal = document.getElementById('instruction-modal');
+  const selectedItemText = document.getElementById('selected-item');
+  const closeModalBtn = document.getElementById('close-modal');
+  const okBtn = document.getElementById('ok-btn');
+
+  buyButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      selectedItemText.textContent = this.getAttribute('data-item');
+      modal.classList.add('active');
+    });
+  });
+
+  function closeModal() { modal.classList.remove('active'); }
+  closeModalBtn.addEventListener('click', closeModal);
+  okBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+</script>
+
+</body>
+</html>
