@@ -14,7 +14,6 @@
     font-display: swap;
   }
 
-  /* Сброс стилей для идеальной адаптивности */
   * {
     box-sizing: border-box;
   }
@@ -30,8 +29,8 @@
     font-family: 'Minecraft', 'Press Start 2P', 'Courier New', monospace;
     color: #fff;
     min-height: 100vh;
-    min-height: 100dvh; /* Для мобильных браузеров */
-    overflow-x: hidden; /* Запрет горизонтальной прокрутки */
+    min-height: 100dvh;
+    overflow-x: hidden;
   }
 
   /* --- ЛЕТАЮЩИЕ ЧАСТИЦЫ --- */
@@ -88,7 +87,7 @@
   }
 
   .loader-text {
-    font-size: clamp(12px, 4vw, 18px); /* Адаптивный шрифт */
+    font-size: clamp(12px, 4vw, 18px);
     color: #55ff55;
     margin-bottom: 25px;
     text-align: center;
@@ -128,7 +127,7 @@
   }
 
   header h1 {
-    font-size: clamp(16px, 5vw, 28px); /* Шрифт от 16px до 28px */
+    font-size: clamp(16px, 5vw, 28px);
     margin: 0 0 15px 0;
     color: #55ff55;
     line-height: 1.4;
@@ -172,7 +171,6 @@
   /* --- СЕТКА КАРТОЧЕК --- */
   .shop-container {
     display: grid;
-    /* Автоматически подстраивается: на телефоне 1 колонка, на ПК несколько */
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: clamp(15px, 4vw, 30px);
     max-width: 1000px;
@@ -190,8 +188,6 @@
     text-align: center;
     display: flex;
     flex-direction: column;
-    
-    /* Начальное состояние для анимации */
     opacity: 0; 
     transform: translateY(40px);
     transition: opacity 0.5s ease, transform 0.4s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -213,7 +209,6 @@
     border: 3px solid #111;
     margin-bottom: 15px;
     background: #222;
-    /* Картинка фиксированной пропорции, чтобы не прыгала */
     aspect-ratio: 16 / 10; 
   }
 
@@ -270,7 +265,7 @@
     transition: all 0.1s;
     width: 100%;
     overflow: hidden;
-    -webkit-tap-highlight-color: transparent; /* Убирает синий квадрат при тапе на телефоне */
+    -webkit-tap-highlight-color: transparent;
   }
 
   .buy-btn::after {
@@ -299,7 +294,7 @@
     z-index: 2000;
     align-items: center;
     justify-content: center;
-    padding: 20px; /* Отступы, чтобы окно не прилипало к краям */
+    padding: 20px;
     backdrop-filter: blur(5px);
   }
 
@@ -320,11 +315,8 @@
     position: relative;
     width: 100%;
     max-width: 450px;
-    
-    /* Защита от вылезания на маленьких экранах */
     max-height: 90vh; 
     overflow-y: auto;
-    
     animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
@@ -394,10 +386,8 @@
 </head>
 <body>
 
-  <!-- ЛЕТАЮЩИЕ ЧАСТИЦЫ -->
   <div id="particles-container"></div>
 
-  <!-- ЭКРАН ЗАГРУЗКИ -->
   <div id="loader">
     <div class="spinner"></div>
     <div class="loader-text">ЗАГРУЖАЕМ САЙТ...</div>
@@ -406,7 +396,6 @@
     </div>
   </div>
 
-  <!-- ОСНОВНОЙ САЙТ -->
   <header>
     <h1>НЕДВИЖИМОСТЬ НА СЕРВЕРЕ</h1>
     <p>Выбери свой идеальный уголок для выживания</p>
@@ -415,9 +404,10 @@
 
   <div class="shop-container">
 
+    <!-- КАРТОЧКА 1 -->
     <div class="card">
       <div class="img-container">
-        <img src="house1.jpg" alt="Дом для выживания">
+        <img src="house1.png" alt="Дом для выживания">
       </div>
       <h2>Дом для выживания</h2>
       <div class="desc">
@@ -427,9 +417,10 @@
       <button class="buy-btn" data-item="Дом для выживания">КУПИТЬ</button>
     </div>
 
+    <!-- КАРТОЧКА 2 -->
     <div class="card">
       <div class="img-container">
-        <img src="house2.jpg" alt="Дом-вилла">
+        <img src="house2.png" alt="Дом-вилла">
       </div>
       <h2>Дом-вилла</h2>
       <div class="desc">
@@ -441,7 +432,6 @@
 
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО -->
   <div id="instruction-modal">
     <div class="modal-content">
       <span id="close-modal">&times;</span>
@@ -459,9 +449,7 @@
   </div>
 
 <script>
-  // --- ЧАСТИЦЫ ---
   const particlesContainer = document.getElementById('particles-container');
-  // На телефонах частиц делаем меньше, чтобы не тормозило
   const particleCount = window.innerWidth < 768 ? 15 : 30; 
 
   for (let i = 0; i < particleCount; i++) {
@@ -476,7 +464,6 @@
     particlesContainer.appendChild(particle);
   }
 
-  // --- ЗАГРУЗКА ---
   let progress = 0;
   const progressBar = document.getElementById('progress-bar');
   const loader = document.getElementById('loader');
@@ -497,7 +484,6 @@
     progressBar.style.width = progress + '%';
   }, 100);
 
-  // --- МАГАЗИН ---
   const buyButtons = document.querySelectorAll('.buy-btn');
   const modal = document.getElementById('instruction-modal');
   const selectedItemText = document.getElementById('selected-item');
