@@ -173,7 +173,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: clamp(15px, 4vw, 30px);
-    max-width: 1000px;
+    max-width: 1100px; /* Чуть увеличил, чтобы 3 карточки влезали в ряд на ПК */
     margin: 0 auto;
     padding: 0 clamp(15px, 4vw, 20px) 60px;
   }
@@ -428,6 +428,19 @@
       </div>
       <div class="price">10 000 РУБ.</div>
       <button class="buy-btn" data-item="Дом-вилла">КУПИТЬ</button>
+    </div>
+
+    <!-- КАРТОЧКА 3 (НОВАЯ) -->
+    <div class="card">
+      <div class="img-container">
+        <img src="house3.png" alt="Дом Элита">
+      </div>
+      <h2>Дом Элита</h2>
+      <div class="desc">
+        Роскошный особняк с шикарным освещением, просторным двором и премиальной отделкой. Для тех, кто ценит статус и максимальный комфорт.
+      </div>
+      <div class="price">30 000 РУБ.</div>
+      <button class="buy-btn" data-item="Дом Элита">КУПИТЬ</button>
     </div>
 
   </div>
