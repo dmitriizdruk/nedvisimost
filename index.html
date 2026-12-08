@@ -37,7 +37,7 @@
     background-position: center center;
     font-family: 'Minecraft', 'Press Start 2P', 'Courier New', monospace;
     color: #fff;
-    min-height: 100vh; min-height: 100dvh; /* Для мобильных браузеров */
+    min-height: 100vh; min-height: 100dvh;
     overflow-x: hidden;
   }
 
@@ -192,30 +192,16 @@
 
   /* --- ОКНО ПОДРОБНОСТЕЙ (МОБИЛЬНАЯ ВЕРСИЯ) --- */
   .details-content { 
-    max-width: 100%; /* На телефоне занимает всю ширину */
-    max-height: 90vh; /* Чтобы не вылезало за экран */
-    overflow-y: auto; /* Включаем скролл, если текст длинный */
-    padding: 0;
+    max-width: 100%; max-height: 90vh; overflow-y: auto; padding: 0;
   }
-  
-  /* На телефоне картинка и текст друг под другом */
-  .split-layout {
-    display: flex; flex-direction: column; width: 100%;
-  }
-
+  .split-layout { display: flex; flex-direction: column; width: 100%; }
   .left-image-panel {
-    width: 100%; height: 200px; /* Фиксированная высота картинки на телефоне */
-    border-bottom: 2px solid #333; background: #000;
+    width: 100%; height: 200px; border-bottom: 2px solid #333; background: #000;
   }
-
   .details-image {
     width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: pixelated;
   }
-
-  .right-info-panel {
-    padding: 20px 15px; background: #1a1a1a; display: flex; flex-direction: column;
-  }
-
+  .right-info-panel { padding: 20px 15px; background: #1a1a1a; display: flex; flex-direction: column; }
   .top-description { text-align: left; }
   .details-title { color: var(--mine-yellow); font-size: 18px; margin: 0 0 10px 0; text-shadow: 2px 2px 0 #3f3f00; }
   .details-price { color: var(--mine-green); font-size: 22px; margin-bottom: 15px; text-shadow: 2px 2px 0 #003f00; font-weight: bold; }
@@ -235,45 +221,51 @@
   }
   .buy-btn:active { transform: translateY(6px); box-shadow: none; background: #00cc00; }
 
-  /* --- ОКНО ИНСТРУКЦИИ --- */
+  /* --- ОКНО ФОРМЫ (ОФОРМЛЕНИЕ ЗАЯВКИ) --- */
   .instruction-content { max-width: 100%; padding: 25px 15px; }
   .modal-title { color: #fff; font-size: 18px; margin-bottom: 15px; }
   .modal-text { font-size: 12px; color: #ccc; line-height: 1.6; margin-bottom: 20px; }
   .highlight-item { color: var(--mine-yellow); font-size: 16px; display: block; margin: 10px 0; }
-  .highlight-group { color: var(--mine-green); font-weight: bold; }
   
-  .ok-btn {
-    background: #333; color: #fff; border: 2px solid #555; padding: 12px 25px; border-radius: 4px;
-    font-family: inherit; font-size: 12px; cursor: pointer; width: 100%;
+  .mc-input {
+    width: 100%; padding: 15px; margin-bottom: 15px;
+    background: #111; border: 2px solid #555; color: #fff;
+    font-family: 'Minecraft', monospace; font-size: 14px; border-radius: 4px;
+    outline: none; transition: 0.3s; text-align: center;
   }
+  .mc-input:focus { border-color: var(--mine-green); box-shadow: 0 0 10px rgba(85, 255, 85, 0.3); }
+  
+  .submit-btn {
+    background: var(--mine-green); color: #000; border: none; padding: 15px; border-radius: 4px;
+    font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%;
+    box-shadow: 0 4px 0 #00aa00; transition: 0.2s;
+  }
+  .submit-btn:active { transform: translateY(4px); box-shadow: none; }
+  .submit-btn:disabled { background: #555; color: #999; cursor: not-allowed; box-shadow: none; transform: none; }
+
+  /* Сообщение об успехе */
+  #success-container { display: none; }
+  .success-title { color: var(--mine-green); font-size: 20px; margin-bottom: 15px; text-shadow: 0 0 10px var(--mine-green); }
+  .success-text { color: #ccc; font-size: 12px; line-height: 1.6; margin-bottom: 20px; }
 
   /* ========================================= */
   /* --- АДАПТАЦИЯ ДЛЯ ПК И ПЛАНШЕТОВ --- */
   /* ========================================= */
   @media (min-width: 768px) {
-    /* Сетка: 2 колонки */
     .shop-container { grid-template-columns: repeat(2, 1fr); padding: 0 20px 80px; }
-    
-    /* Заголовки больше */
     header h1 { font-size: 28px; }
     header p { font-size: 14px; }
     .ip-address { font-size: 14px; padding: 12px 20px; }
-    
-    /* Карточки */
     .card { padding: 20px; }
     .card h2 { font-size: 20px; }
     .card .price { font-size: 24px; }
     .details-btn { font-size: 14px; padding: 15px; }
 
-    /* Окна */
     .modal-overlay { padding: 20px; }
     .details-content { max-width: 800px; max-height: 85vh; border-radius: 12px; overflow: hidden; }
-    
-    /* Возвращаем разделенный экран (Картинка слева, текст справа) */
     .split-layout { display: grid; grid-template-columns: 1.5fr 1fr; flex-direction: row; height: 500px; }
     .left-image-panel { height: 100%; border-bottom: none; border-right: 2px solid #333; }
     .right-info-panel { padding: 30px 20px; height: 100%; overflow-y: auto; }
-    
     .details-title { font-size: 24px; }
     .details-price { font-size: 30px; }
     .details-desc { font-size: 14px; }
@@ -282,14 +274,10 @@
     .instruction-content { max-width: 450px; padding: 35px 25px; }
     .modal-title { font-size: 22px; }
     .modal-text { font-size: 14px; }
-    .ok-btn { width: auto; }
   }
 
   @media (min-width: 1024px) {
-    /* Сетка: 3 колонки */
     .shop-container { grid-template-columns: repeat(3, 1fr); }
-
-    /* 3D эффекты и ховеры включаем ТОЛЬКО на устройствах с мышкой */
     .card { transform-style: preserve-3d; }
     .card.show:hover { border-color: var(--mine-green); box-shadow: 0 20px 40px rgba(0,0,0,0.9), 0 0 40px rgba(85, 255, 85, 0.2); }
     .card img { transition: transform 0.5s, filter 0.3s; }
@@ -393,25 +381,46 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ИНСТРУКЦИЯ -->
+  <!-- МОДАЛЬНОЕ ОКНО: ФОРМА ЗАЯВКИ -->
   <div id="instruction-modal" class="modal-overlay">
     <div class="modal-content instruction-content">
       <span class="close-btn" id="close-instruction">&times;</span>
-      <div class="modal-title">ИНСТРУКЦИЯ</div>
-      <div class="modal-text">
-        Вы хотите купить:
-        <span class="highlight-item" id="selected-item">Название</span>
-        <br>
-        Чтобы приобрести недвижимость, напишите в MAX в группу <br>
-        <span class="highlight-group">«Играем в майн»</span> <br>
-        то, что вы хотите купить.
+      
+      <!-- Блок с формой -->
+      <div id="form-container">
+        <div class="modal-title">ОФОРМЛЕНИЕ ЗАЯВКИ</div>
+        <div class="modal-text">
+          Вы хотите купить: <br>
+          <span class="highlight-item" id="selected-item">Название</span>
+        </div>
+        
+        <!-- ФОРМА ОТПРАВКИ (ТВОЙ КЛЮЧ УЖЕ ВСТАВЛЕН) -->
+        <form id="buy-form">
+          <input type="hidden" name="access_key" value="c108ca31-bc6e-4d6e-b1bd-81e4cdc76eb7">
+          
+          <!-- Скрытое поле для названия дома -->
+          <input type="hidden" name="Дом" id="form-item-name" value="">
+
+          <input type="text" name="Ник_в_игре" id="mc-nick" class="mc-input" placeholder="Введите ваш ник в Minecraft" required autocomplete="off">
+          
+          <button type="submit" class="submit-btn" id="submit-btn">ОТПРАВИТЬ ЗАЯВКУ</button>
+        </form>
       </div>
-      <button class="ok-btn" id="ok-btn">ПОНЯТНО</button>
+
+      <!-- Сообщение об успехе (скрыто изначально) -->
+      <div id="success-container">
+        <div class="success-title">УСПЕШНО ОТПРАВЛЕНО!</div>
+        <div class="success-text">
+          Заявка улетела администратору. <br><br> Ожидайте, он скоро спишет средства и свяжется с вами.
+        </div>
+        <button class="submit-btn" id="close-success-btn" style="box-shadow: none;">ЗАКРЫТЬ</button>
+      </div>
+
     </div>
   </div>
 
 <script>
-  // --- ГЕНЕРАЦИЯ ЛЕТАЮЩИХ БЛОКОВ (Меньше на телефонах) ---
+  // --- ГЕНЕРАЦИЯ ЛЕТАЮЩИХ БЛОКОВ ---
   const particlesContainer = document.getElementById('particles-container');
   const blockCount = window.innerWidth < 768 ? 6 : 20; 
   for (let i = 0; i < blockCount; i++) {
@@ -457,7 +466,6 @@
         setTimeout(() => toast.classList.remove('show'), 2000);
       });
     } else {
-      // Fallback для старых браузеров
       const textArea = document.createElement("textarea");
       textArea.value = textToCopy;
       textArea.style.position = "absolute";
@@ -499,7 +507,7 @@
     loaderPercent.textContent = Math.floor(progress) + '%';
   }, 100);
 
-  // --- ЛОГИКА ОКОН ---
+  // --- ЛОГИКА ОКОН И ФОРМЫ ---
   const detailsBtns = document.querySelectorAll('.details-btn');
   const detailsModal = document.getElementById('details-modal');
   const modalImg = document.getElementById('modal-img');
@@ -510,9 +518,17 @@
   
   const instructionModal = document.getElementById('instruction-modal');
   const selectedItemText = document.getElementById('selected-item');
+  const formItemName = document.getElementById('form-item-name');
+  
+  const form = document.getElementById('buy-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const formContainer = document.getElementById('form-container');
+  const successContainer = document.getElementById('success-container');
+  const closeSuccessBtn = document.getElementById('close-success-btn');
   
   let currentHouseTitle = "";
 
+  // Открытие подробностей
   detailsBtns.forEach(btn => {
     btn.addEventListener('click', function() {
       modalImg.src = this.getAttribute('data-img');
@@ -521,29 +537,87 @@
       modalPrice.textContent = this.getAttribute('data-price');
       currentHouseTitle = this.getAttribute('data-title');
       
-      // Открываем окно
       detailsModal.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Запрещаем скролл фона на телефоне
+      document.body.style.overflow = 'hidden';
     });
   });
 
+  // Нажатие "КУПИТЬ" (переход к форме)
   modalBuyBtn.addEventListener('click', () => {
     detailsModal.classList.remove('active'); 
     selectedItemText.textContent = currentHouseTitle;
+    formItemName.value = currentHouseTitle; // Записываем название дома в скрытое поле
+    
     setTimeout(() => { 
         instructionModal.classList.add('active'); 
     }, 300); 
   });
 
+  // --- ОТПРАВКА ФОРМЫ БЕЗ ПЕРЕЗАГРУЗКИ (WEB3FORMS) ---
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // Останавливаем стандартную отправку
+
+    // Меняем кнопку
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'ОТПРАВКА...';
+    submitBtn.disabled = true;
+
+    // Собираем данные формы в JSON
+    const formData = new FormData(form);
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    // Отправляем запрос
+    fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: json
+    })
+    .then(async (response) => {
+        let json = await response.json();
+        if (response.status == 200) {
+            // Успех! Прячем форму, показываем сообщение
+            formContainer.style.display = 'none';
+            successContainer.style.display = 'block';
+            form.reset(); // Очищаем поля
+        } else {
+            console.log(response);
+            alert(json.message || "Произошла ошибка при отправке.");
+        }
+    })
+    .catch(error => {
+        console.log(error);
+        alert("Ошибка сети. Проверьте подключение к интернету.");
+    })
+    .finally(() => {
+        // Возвращаем кнопку в исходное состояние
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    });
+  });
+
+  // Закрытие модалок
   function closeModal(modal) {
       modal.classList.remove('active');
-      document.body.style.overflow = ''; // Возвращаем скролл
+      document.body.style.overflow = ''; 
   }
 
   document.getElementById('close-details').addEventListener('click', () => closeModal(detailsModal));
   document.getElementById('close-instruction').addEventListener('click', () => closeModal(instructionModal));
-  document.getElementById('ok-btn').addEventListener('click', () => closeModal(instructionModal));
+  
+  // Кнопка "Закрыть" в окне успеха (сбрасывает форму обратно)
+  closeSuccessBtn.addEventListener('click', () => {
+      closeModal(instructionModal);
+      setTimeout(() => {
+          formContainer.style.display = 'block';
+          successContainer.style.display = 'none';
+      }, 300);
+  });
 
+  // Клик по фону для закрытия
   window.addEventListener('click', (e) => {
     if (e.target === detailsModal) closeModal(detailsModal);
     if (e.target === instructionModal) closeModal(instructionModal);
